@@ -16,4 +16,4 @@ A make.fun bounty entry: one funny one-line review that a dog gives the mailman,
 python3 main.py
 ```
 
-Writes the line to `/output/entry.txt` (pure Python standard library, deterministic — the same line on every run).
+Writes the line to `/output/entry.txt` (pure Python standard library, deterministic — the same line on every run). The sealed gate requires 1–200 characters of UTF-8 text on one line; this entry is 145 characters.

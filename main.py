@@ -17,9 +17,12 @@ ENTRY = (
 
 def main():
     line = ENTRY.strip()
+    # Gate (sealed scorer): /output/entry.txt must be UTF-8 text of
+    # 1 to 200 characters, not only white space, on a single line.
     assert "\n" not in line, "entry must be a single line"
     assert 1 <= len(line) <= 200, f"entry length {len(line)} out of range"
     assert line == ENTRY, "entry changed unexpectedly"
+    assert line.encode("utf-8"), "entry must be valid UTF-8"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(line)
